@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Visi finansiniai įrašai</h2>
+
+<form method="get" action="{{ url_for('show_all_rows') }}" class="search-form">
+    <input type="text" name="paieska" placeholder="Filtruoti pagal vartotojo pavadinimą" value="{{ search_text | default('') }}">
+    <button type="submit" class="btn btn-primary">Filtruoti</button>
+</form>
+
+<div class="add-entry">
+    <a href="{{ url_for('create_new_entry') }}" class="add-entry-link">Pridėti naują įrašą</a>
+</div>
+
+{% if all_rows %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th class="vartotojas-col">Vartotojas</th>
+            <th>Turtas</th>
+            <th>Skola</th>
+            <th>Pajamos</th>
+            <th>Investicija</th>
+            <th>Išlaidos</th>
+            <th>Net worth</th>
+            <th>Total balance</th>
+            <th>Veiksmai</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in all_rows %}
+        <tr>
+            <td>{{ row.id }}</td>
+            <td class="vartotojas-col">{{ row.vartotojas }}</td>
+            <td>{{ row.turtas }}</td>
+            <td>{{ row.skola }}</td>
+            <td>{{ row.pajamos }}</td>
+            <td>{{ row.investicija }}</td>
+            <td>{{ row.islaidos }}</td>
+            <td>{{ row.net_worth }}</td>
+            <td>{{ row.total_balance }}</td>
+            <td class="actions">
+                <div class="action-buttons">
+                    <a href="/entries/{{ row.id }}" class="btn btn-action">Žiūrėti</a>
+                    <a href="/entries/update/{{ row.id }}" class="btn btn-action">Redaguoti</a>
+                    <form action="/entries/delete/{{ row.id }}" method="post">
+                        <button type="submit" class="btn btn-action btn-danger">Ištrinti</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="no-entries">Nėra įrašų.</p>
+{% endif %}
+{% endblock %}

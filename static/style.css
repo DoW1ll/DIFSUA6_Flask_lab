@@ -1,0 +1,264 @@
+/* ------------------------------
+   Spalvų paletė: #D1DBE4, #A3B7CA, #7593AF, #476F95, #194A7A
+------------------------------- */
+
+/* BENDRAS FONAS IR TEKSTAS */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #D1DBE4;
+    color: #194A7A;
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER */
+header {
+    background-color: #476F95;
+    color: #D1DBE4;
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* NAV / MENU */
+nav a {
+    color: #D1DBE4;
+    text-decoration: none;
+    margin-right: 1rem;
+    font-weight: 500;
+}
+nav a:hover {
+    color: #A3B7CA;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+/* KORTELĖS / ĮRAŠAI */
+.card {
+    background-color: #A3B7CA;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.card form label {
+    font-weight: 500;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+/* FORMOS ELEMENTAI */
+input, select, textarea {
+    width: 100%;
+    padding: 0.5rem;
+    margin: 0.5rem 0 1rem 0;
+    border: 1px solid #7593AF;
+    border-radius: 4px;
+    background-color: #D1DBE4;
+    color: #194A7A;
+    font-size: 1rem;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #476F95;
+    outline: none;
+}
+
+/* Filtravimo forma vienoje eilutėje */
+.search-form {
+    display: flex;
+    width: 100%;
+    max-width: 1000px; /* tokia pati kaip .container */
+    margin-bottom: 1rem;
+    gap: 0.5rem; /* tarpas tarp input ir button */
+}
+
+.search-form input {
+    flex: 1; /* užima visą likusį plotį */
+    margin: 0; /* pašalinti default margin */
+}
+
+.search-form button {
+    flex: 0 0 auto; /* neplečiamas */
+    padding: 0 1rem;
+    margin: 0;
+}
+
+/* MYGTUKAI */
+button {
+    background-color: #476F95;
+    color: #D1DBE4;
+    padding: 0.5rem 1.2rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background-color: #194A7A;
+}
+
+.add-entry {
+    margin-top: 1.25rem; /* atstumas nuo paieškos formos */
+}
+
+.add-entry-link {
+    font-size: 1.1rem; /* šiek tiek mažesnis nei h2 */
+    font-weight: 500;
+    color: #194A7A;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.add-entry-link:hover {
+    color: #194A7A;
+    text-decoration: underline;
+}
+
+/* Wrapper, kad visi mygtukai būtų vertikaliai */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* tarpas tarp mygtukų */
+}
+
+/* Bendri action mygtukų stiliai */
+.action-buttons .btn-action {
+    display: inline-block;
+    width: 100%; /* vienodo pločio */
+    text-align: center;
+    background-color: #476F95;
+    color: #D1DBE4;
+    padding: 0.5rem 0;
+    border: none;
+    border-radius: 5px;
+    font-weight: 500;
+    font-size: 0.75rem; /* vienodas šriftas */
+    cursor: pointer;
+    text-decoration: none; /* kad <a> atrodytų kaip mygtukas */
+    transition: background 0.2s ease;
+}
+
+.action-buttons .btn-action:hover {
+    background-color: #194A7A;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th, td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #7593AF;
+}
+
+th {
+    background-color: #7593AF;
+    color: #D1DBE4;
+}
+
+/* Vartotojo stulpelis platesnis */
+th.vartotojas-col,
+td.vartotojas-col {
+    width: 200px; /* arba tiek, kiek reikia */
+    min-width: 150px;
+    max-width: 300px;
+    font-weight: 550;  /* bold */
+}
+/* Užtikriname, kad visi formos elementai kortelėje būtų vienodo pločio */
+.add-note-card form input,
+.add-note-card form textarea,
+.add-note-card form select {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    margin: 0.5rem 0 1rem 0;
+    border: 1px solid #7593AF;
+    border-radius: 4px;
+    background-color: #D1DBE4;
+    color: #194A7A;
+    font-size: 1rem;
+    box-sizing: border-box; /* svarbiausia, kad plotis atitiktų */
+}
+
+/* Focus efektas visiems elementams */
+.add-note-card form input:focus,
+.add-note-card form textarea:focus,
+.add-note-card form select:focus {
+    border-color: #476F95;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(71, 111, 149, 0.15);
+}
+/* NOTES BLOKAS */
+.notes-section {
+    margin-top: 1.5rem;
+}
+
+.note-card {
+    background-color: #D1DBE4;
+    border: 1px solid #7593AF;
+    border-radius: 6px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.6rem;
+}
+
+.note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.3rem;
+}
+
+.note-title {
+    font-weight: 600;
+    color: #194A7A;
+}
+
+.note-importance {
+    font-size: 0.75rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    background-color: #7593AF;
+    color: #D1DBE4;
+}
+
+.note-content {
+    font-size: 0.9rem;
+    color: #194A7A;
+    opacity: 0.9;
+}
+
+.note-date {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-top: 0.3rem;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: 2rem;
+    background-color: #476F95;
+    color: #D1DBE4;
+    font-size: 0.9rem;
+}
+
+
+

@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+
+    <div class="card">
+        <h2>{{ one_entry_row.vartotojas }}</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <td>{{ one_entry_row.id }}</td>
+            </tr>
+            <tr>
+                <th>Turtas</th>
+                <td>{{ one_entry_row.turtas }}</td>
+            </tr>
+            <tr>
+                <th>Skola</th>
+                <td>{{ one_entry_row.skola }}</td>
+            </tr>
+            <tr>
+                <th>Pajamos</th>
+                <td>{{ one_entry_row.pajamos }}</td>
+            </tr>
+            <tr>
+                <th>Investicija</th>
+                <td>{{ one_entry_row.investicija }}</td>
+            </tr>
+            <tr>
+                <th>Išlaidos</th>
+                <td>{{ one_entry_row.islaidos }}</td>
+            </tr>
+            <tr>
+                <th>Net worth</th>
+                <td>{{ one_entry_row.net_worth }}</td>
+            </tr>
+            <tr>
+                <th>Total balance</th>
+                <td>{{ one_entry_row.total_balance }}</td>
+            </tr>
+            <tr>
+                <th>Atnaujinta</th>
+                <td>{{ one_entry_row.last_update }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- NOTES SEKCIJA -->
+    <div class="notes-section">
+        <h3>Pastabos</h3>
+
+        {% if one_entry_row.financial_notes %}
+            {% for note in one_entry_row.financial_notes %}
+                <div class="note-card">
+
+                    <div class="note-header">
+                        <div class="note-title">
+                            {{ note.pastaba }}
+                        </div>
+                        <div class="note-importance">
+                            Svarba: {{ note.svarbumo_lygis }}
+                        </div>
+                    </div>
+
+                    <div class="note-content">
+                        {{ note.turinys }}
+                    </div>
+
+                    <div class="note-date">
+                        {{ note.sukurta }}
+                    </div>
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Pastabų nėra.</p>
+        {% endif %}
+    </div>
+    <!-- NEW NOTE -->
+    <div class=".add-note-card">
+        <h3>Pridėti pastabą</h3>
+
+        <form method="POST" action="">
+            <label for="pastaba">Pavadinimas</label>
+            <input type="text" id="pastaba" name="pastaba" required>
+
+            <label for="turinys">Turinys</label>
+            <textarea id="turinys" name="turinys" rows="3" required></textarea>
+
+            <label for="svarbumo_lygis">Svarba (1–5)</label>
+            <select id="svarbumo_lygis" name="svarbumo_lygis">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+
+            <button type="submit">Išsaugoti</button>
+        </form>
+    </div>
+
+
+</div>
+{% endblock %}
