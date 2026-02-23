@@ -33,17 +33,25 @@ def show_all_rows():  # standartiskai reikia rasyti home vietoj show_all_rows
     return render_template("index.html", all_rows=all_rows)
 
 
-@app.route("/entries/<int:entry_id>")
+@app.route("/entries/<int:entry_id>", methods=['POST', 'GET'])
 def show_one_entry(entry_id):
     """
-     Detail view - vienos eilutės(vieno projekto)
+     Detail view - vienos eilutės(vieno vartotojo)
      rodinys
      """
     one_entry_row = FinancialEntry.query.get(entry_id)
-    if one_entry_row:
-        return render_template("show_one_entry.html", one_entry_row=one_entry_row)
-    else:
+    if not one_entry_row:
         return f"Įrašas, kurio id {entry_id} neegzistuoja"
+    if request.method == 'POST':
+        pastaba = request.form.get('pastaba')
+        turinys = request.form.get('turinys')
+        svarbumo_lygis = request.form.get('svarbumo_lygis')
+        if pastaba and turinys and svarbumo_lygis:
+            financial_note = FinancialNote(pastaba=pastaba, turinys=turinys, svarbumo_lygis=svarbumo_lygis)
+            financial_note.financial_entry = one_entry_row
+            db.session.add(financial_note)
+            db.session.commit()
+    return render_template("show_one_entry.html", one_entry_row=one_entry_row)
 
 
 ################################
@@ -120,4 +128,4 @@ def delete_entry(entry_id):
 
 
 if __name__ == '__main__':
-    app.run(port=5011, debug=True)
+    app.run(port=5011)

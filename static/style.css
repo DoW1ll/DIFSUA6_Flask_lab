@@ -176,46 +176,28 @@ th {
 /* Vartotojo stulpelis platesnis */
 th.vartotojas-col,
 td.vartotojas-col {
-    width: 200px; /* arba tiek, kiek reikia */
-    min-width: 150px;
-    max-width: 300px;
+    width: auto; /* arba tiek, kiek reikia */
+    min-width: 200px;
+    max-width: none;
     font-weight: 550;  /* bold */
 }
-/* Užtikriname, kad visi formos elementai kortelėje būtų vienodo pločio */
-.add-note-card form input,
-.add-note-card form textarea,
-.add-note-card form select {
-    display: block;
-    width: 100%;
-    padding: 0.5rem;
-    margin: 0.5rem 0 1rem 0;
-    border: 1px solid #7593AF;
-    border-radius: 4px;
-    background-color: #D1DBE4;
-    color: #194A7A;
-    font-size: 1rem;
-    box-sizing: border-box; /* svarbiausia, kad plotis atitiktų */
-}
 
-/* Focus efektas visiems elementams */
-.add-note-card form input:focus,
-.add-note-card form textarea:focus,
-.add-note-card form select:focus {
-    border-color: #476F95;
-    outline: none;
-    box-shadow: 0 0 0 2px rgba(71, 111, 149, 0.15);
-}
 /* NOTES BLOKAS */
 .notes-section {
     margin-top: 1.5rem;
 }
 
 .note-card {
-    background-color: #D1DBE4;
-    border: 1px solid #7593AF;
-    border-radius: 6px;
-    padding: 0.8rem 1rem;
+    background-color: #A3B7CA;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
     margin-bottom: 0.6rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.note-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
 }
 
 .note-header {
@@ -244,12 +226,44 @@ td.vartotojas-col {
     opacity: 0.9;
 }
 
+.notes-section h3 {
+    margin-left: 1.5rem;
+}
+.notes-section p {
+    margin-left: 1.5rem;
+    color: #194A7A;
+}
+
 .note-date {
     font-size: 0.75rem;
     opacity: 0.7;
     margin-top: 0.3rem;
 }
 
+.add-note-card {
+    background-color: #A3B7CA;
+    padding: 1rem 1.5rem;
+    margin-top: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.add-note-card input#pastaba,
+.add-note-card textarea#turinys {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #194A7A;
+}
+
+/* užtikrinti, kad input ir textarea užimtų visą kortelės plotį */
+.add-note-card input,
+.add-note-card textarea,
+.add-note-card select {
+    width: 100%;
+    box-sizing: border-box; /* kad padding nebūtų viršijamas */
+}
 /* FOOTER */
 footer {
     text-align: center;
